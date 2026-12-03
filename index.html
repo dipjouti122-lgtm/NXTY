@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NXTY by Developer DIP â€” discover creative tools, apps and digital experiences.">
+  <meta name="theme-color" content="#100b19">
+  <title>NXTY â€” Ideas into Reality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#home" aria-label="NXTY home">NXTY<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#projects">Explore <span>â†—</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">â˜°</button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT DIGITAL STUDIO</div>
+        <h1>Ideas into<br><span class="gradient-text">Reality.</span></h1>
+        <p class="hero-lead">Thoughtful apps, creative tools and digital experiences â€” made with curiosity by Developer DIP.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">Explore projects <span>â†—</span></a><a class="button secondary" href="#about">Meet the developer</a></div>
+        <div class="hero-note"><span class="note-line"></span> BUILD Â· CREATE Â· INNOVATE</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract purple and pink glass artwork">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="glass-orb orb-main"></div><div class="glass-orb orb-small"></div><div class="glass-orb orb-pink"></div>
+        <div class="art-label glass"><span class="label-dot"></span> CREATIVITY IN PROGRESS</div>
+        <div class="art-caption">A space for<br><b>what's next.</b></div>
+      </div>
+    </section>
+
+    <section class="section-wrap projects-section" id="projects">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Made to <span class="gradient-text">explore.</span></h2><p>A growing collection of experiments, tools and applications.</p></div>
+        <div class="project-count"><strong id="projectCount">04</strong><span>PROJECTS</span></div>
+      </div>
+      <div class="project-tools">
+        <label class="search-box glass"><span>âŒ•</span><input id="projectSearch" type="search" placeholder="Search projects..." aria-label="Search projects"></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Apps">Apps</button>
+          <button class="filter" data-filter="Tools">Tools</button>
+          <button class="filter" data-filter="Experiments">Experiments</button>
+        </div>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+      <p class="collection-note">A growing collection. More ideas are on the way.</p>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="section-heading"><div><div class="eyebrow">THE PERSON BEHIND NXTY</div><h2>A little about <span class="gradient-text">me.</span></h2></div></div>
+      <div class="about-card glass">
+        <div class="portrait-wrap"><div class="portrait-glow"></div><img src="assets/dip.png" alt="Portrait of Dip, creator of NXTY" class="portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="portrait-fallback">DIP<span>PHOTO</span></div><div class="portrait-tag glass">DEVELOPER DIP</div></div>
+        <div class="about-copy">
+          <div class="eyebrow">HELLO, I'M DIP</div><h3>Student by day.<br><span class="gradient-text">Creator by curiosity.</span></h3>
+          <p>I'm Dip, a 16-year-old student currently studying in Class 11 (Science â€“ PCMB). I'm curious about technology, creativity, artificial intelligence and the process of turning ideas into something real.</p>
+          <p>My main academic goal is to prepare for NEET and pursue medicine, with the dream of studying at AIIMS and becoming an orthopedic surgeon. Alongside my studies, I enjoy exploring software development, building websites and experimenting with new digital ideas.</p>
+          <p>NXTY is my personal creative space â€” a place where I can learn, experiment and share useful projects with others.</p>
+          <div class="dream-grid"><div><span>EDUCATION</span><b>Class 11 Â· Science (PCMB)</b></div><div><span>MAIN GOAL</span><b>NEET Â· AIIMS dream</b></div><div><span>INTERESTS</span><b>AI Â· Software Â· Web</b></div><div><span>VISION</span><b>Build things that help</b></div></div>
+          <blockquote>â€œI'm not at the finish line yet. I'm just getting started.â€</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-card glass">
+        <div class="eyebrow">LET'S CONNECT</div><h2>Have an idea?<br><span class="gradient-text">Let's talk.</span></h2>
+        <p>For questions, feedback or project conversations, feel free to reach out.</p>
+        <a class="button primary" href="mailto:dipjouti122@gmail.com">Email Developer DIP â†—</a>
+        <div class="contact-detail"><span>EMAIL</span><a href="mailto:dipjouti122@gmail.com">dipjouti122@gmail.com</a></div>
+        <div class="contact-detail"><span>INSTAGRAM</span><a href="https://www.instagram.com/__dip__7/" target="_blank" rel="noopener noreferrer">@__dip__7</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand" href="#home">NXTY<span>.</span></a><span>Â© <span id="year"></span> NXTY Â· Built with curiosity by Developer DIP.</span><a href="#home">Back to top â†‘</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
