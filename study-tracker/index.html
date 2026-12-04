@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NXTY | NEET Study Tracker</title>
+
+<style>
+:root{--blue:#42b8ff;--cyan:#73e3ff;--bg:#050b19;--line:rgba(115,195,255,.25);--text:#edf7ff;--muted:#91a9c6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 12% 12%,rgba(0,126,255,.3),transparent 38%),radial-gradient(ellipse at 85% 18%,rgba(0,225,255,.19),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(29,67,180,.28),transparent 45%),#050b19;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(95,170,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(95,170,255,.04) 1px,transparent 1px);background-size:45px 45px}
+.glow{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none;z-index:-1;background:#007dff;top:30%;left:35%}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;padding:25px 17px;background:rgba(5,15,34,.82);border-right:1px solid rgba(105,183,255,.2);backdrop-filter:blur(28px)}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 34px 8px}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;font-weight:900;background:linear-gradient(145deg,#168fff,#0646b8);box-shadow:0 0 22px #168fff88}
+.brand h2{margin:0;font-size:20px;letter-spacing:3px}.brand small{color:#65caff;font-size:10px;letter-spacing:2px}
+.nav-label{font-size:10px;color:#6886a8;letter-spacing:2px;margin:22px 10px 10px}
+.nav button{width:100%;border:1px solid transparent;background:transparent;color:#9eb4d0;padding:12px 13px;border-radius:12px;text-align:left;font-size:13px;margin:3px 0;cursor:pointer}
+.nav button:hover,.nav button.active{color:white;border-color:rgba(80,180,255,.4);background:linear-gradient(100deg,rgba(20,126,255,.25),rgba(20,126,255,.07))}
+.sidebar-bottom{margin-top:40px;padding:14px;color:#7792b3;font-size:11px;line-height:1.8}.sidebar-bottom a{color:#64c8ff;text-decoration:none}
+.main{flex:1;min-width:0;padding:30px 34px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
+.topbar h1{font-size:25px;margin:0 0 5px}.topbar p{color:var(--muted);font-size:12px;margin:0}
+.status{border:1px solid rgba(67,207,255,.4);border-radius:30px;padding:9px 14px;background:rgba(18,83,125,.25);color:#8ce7ff;font-size:11px}
+.glass{background:linear-gradient(135deg,rgba(35,75,120,.42),rgba(8,23,48,.65));border:1px solid rgba(127,199,255,.3);border-radius:19px;backdrop-filter:blur(25px);box-shadow:inset 0 1px 1px #ffffff18,0 15px 40px #0004;position:relative;overflow:hidden}
+.glass:hover{border-color:rgba(100,200,255,.65);box-shadow:0 18px 40px #006eff25}
+.content{position:relative;z-index:1}
+.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:19px}
+.stat{padding:19px}.stat small{color:#9bb5d3;font-size:11px}.stat h2{font-size:27px;margin:12px 0 4px}.stat p{color:#79bde9;font-size:10px;margin:0}
+.blue{color:#69caff}.layout{grid-template-columns:1.45fr 1fr}.panel{padding:22px;margin-bottom:18px}.panel h3{font-size:15px;margin:0 0 17px}
+.muted{color:var(--muted)}.subject{margin:17px 0}.subject-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
+.bar{height:8px;border-radius:20px;background:#82aad222;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#087cff,#63e4ff);box-shadow:0 0 13px #1aaaff}
+.task-row{display:flex;align-items:center;gap:10px;padding:11px 10px;border-bottom:1px solid #87b9e122;border-radius:9px;font-size:12px}
+.task-row input{accent-color:#27aaff;width:16px;height:16px}.task-row.done span{text-decoration:line-through;color:#718aa7}
+button,.action{font-family:inherit;cursor:pointer}
+.primary{border:1px solid #87dcff8c;color:white;background:linear-gradient(110deg,#0876e8,#10b8e9);border-radius:10px;padding:10px 15px;font-size:12px}
+.secondary{border:1px solid #7dbef052;background:#1e416666;color:#c5e7ff;border-radius:10px;padding:10px 14px;font-size:12px}
+.danger{border:1px solid #ff777755;background:#702c3544;color:#ffb3bd;border-radius:10px;padding:9px 13px;font-size:12px}
+input,select,textarea{background:rgba(3,15,34,.8);border:1px solid #69b4f04d;border-radius:10px;padding:11px;color:#eaf7ff;outline:none;width:100%;font:inherit;font-size:12px}
+input:focus,select:focus,textarea:focus{border-color:#38baff;box-shadow:0 0 12px #168dff44}
+select option{background:#0a1930}.form-row{display:flex;gap:9px;margin:12px 0}.form-row>*{min-width:0}
+.timer{text-align:center;padding:27px 15px}.timer-time{font-size:54px;font-weight:700;letter-spacing:3px;text-shadow:0 0 25px #25aaff88;margin:18px 0}
+.timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.timer select{max-width:220px;margin:auto}
+.hidden{display:none!important}.page{display:none}.page.active{display:block}.section-title{margin:0 0 18px;font-size:20px}
+.note{padding:14px;border:1px solid #7dbef033;border-radius:12px;margin:10px 0;background:#05162e66;font-size:12px;line-height:1.6}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #7dbef022;font-size:13px}
+.toggle{width:42px;height:23px;appearance:none;background:#263d58;border-radius:20px;position:relative;cursor:pointer}
+.toggle:checked{background:#087fe8}.toggle:before{content:"";position:absolute;width:17px;height:17px;top:3px;left:3px;border-radius:50%;background:white;transition:.2s}.toggle:checked:before{left:22px}
+.focus-overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#0b2850,#030916 75%)}
+.focus-overlay.show{display:grid}.focus-box{width:min(600px,90%);padding:50px 20px}.focus-box h1{font-size:34px;letter-spacing:4px}
+.focus-clock{font-size:76px;margin:25px 0;text-shadow:0 0 35px #39baff}
+.toast{position:fixed;bottom:22px;right:22px;z-index:50;background:#082341f5;border:1px solid #3aaeff77;padding:13px 18px;border-radius:12px;color:#dff5ff;font-size:12px;display:none}
+.empty{color:#7994b3;font-size:12px;padding:12px 0}.footer{text-align:center;color:#607d9e;font-size:10px;margin-top:30px}
+
+/* CBT MOCK TEST */
+.mock-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px}
+.mock-question{padding:22px;min-height:320px}
+.mock-question h3{font-size:16px;line-height:1.7;margin:15px 0 22px;white-space:pre-wrap}
+.option{display:flex;align-items:flex-start;gap:12px;padding:13px;margin:10px 0;border:1px solid #7dbef033;background:#04142b75;border-radius:11px;cursor:pointer;font-size:13px;line-height:1.6}
+.option:hover{border-color:#42b8ff88}
+.option.selected{border-color:#42b8ff;background:#0876e833}
+.option input{width:16px;min-width:16px;margin:1px 0 0;accent-color:#24aaff}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.palette button{border:1px solid #7dbef044;background:#071a33;color:#c5e7ff;border-radius:8px;padding:10px 4px;font-size:11px}
+.palette button.answered{background:#147b58;border-color:#35d69b;color:white}
+.palette button.review{background:#a16a18;border-color:#ffd078;color:white}
+.palette button.current{outline:2px solid #63d7ff;outline-offset:2px}
+.palette button.answered.review{background:#7950a8;border-color:#c6a0ff}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.mock-clock{font-size:25px;font-weight:750;color:#80ddff;letter-spacing:2px}
+.mock-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.mock-stat{padding:13px;border:1px solid #7dbef033;border-radius:11px;background:#04142b75}
+.mock-stat small{display:block;color:#91a9c6;font-size:10px}
+.mock-stat strong{display:block;font-size:20px;margin-top:6px;color:#80ddff}
+.question-form{display:grid;gap:10px;margin-top:14px}
+.question-form .form-row{margin:0}
+.question-bank-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;border-bottom:1px solid #7dbef022;font-size:12px}
+.result-score{font-size:48px;font-weight:800;color:#80ddff;text-shadow:0 0 25px #25aaff66}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.result-grid .mock-stat{text-align:center}
+@media(max-width:950px){.sidebar{width:205px}.main{padding:24px 20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0 0 12px}.nav{display:flex;overflow-x:auto;gap:5px}.nav-label,.sidebar-bottom{display:none}.nav button{white-space:nowrap;width:auto}.main{padding:20px 14px}.layout{grid-template-columns:1fr}.topbar h1{font-size:20px}.timer-time{font-size:43px}.mock-grid{grid-template-columns:1fr}.mock-clock{font-size:21px}.result-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+
+<body>
+<div class="glow"></div>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">N</div>
+    <div><h2>NXTY</h2><small>STUDY SYSTEM</small></div>
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">◈ Dashboard</button>
+    <button data-page="study">◷ Study Room</button>
+    <button data-page="tasks">▤ Daily Tasks</button>
+    <button data-page="mistakes">✎ Mistake Notebook</button>
+    <button data-page="analytics">▥ Analytics</button>
+    <button data-page="settings">⚙ Settings</button>
+  </nav>
+
+  <div class="nav-label">NEET PREPARATION</div>
+  <nav class="nav">
+    <button data-page="cbt">▤ NEET Mock Test</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div>DEVELOPED BY DIP</div>
+    <a href="https://www.instagram.com/_dip__9/" target="_blank" rel="noopener">Instagram ↗</a>
+    <div>© NXTY STUDY SYSTEM</div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><p id="todayDate"></p></div>
+  <div class="status">● SYSTEM READY</div>
+</header>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+  <div class="grid stats">
+    <div class="glass stat"><div class="content"><small>DAILY STUDY GOAL</small><h2 id="goalStat">0h 00m</h2><p>Target: 5 hours</p></div></div>
+    <div class="glass stat"><div class="content"><small>TASKS COMPLETED</small><h2 id="taskStat">0/0</h2><p>Today's progress</p></div></div>
+    <div class="glass stat"><div class="content"><small>STUDY SESSIONS</small><h2 id="sessionStat">0</h2><p>Saved sessions</p></div></div>
+    <div class="glass stat"><div class="content"><small>DAILY GOAL</small><h2 id="percentStat">0%</h2><p>Study target progress</p></div></div>
+  </div>
+
+  <div class="grid layout">
+    <div>
+      <div class="glass panel"><div class="content"><h3>Today's Study Overview</h3><div id="subjectBars"></div></div></div>
+      <div class="glass panel"><div class="content"><h3>Today's Tasks</h3><div id="dashboardTasks"></div><button class="secondary" onclick="showPage('tasks')">Manage tasks →</button></div></div>
+    </div>
+    <div>
+      <div class="glass panel timer">
+        <div class="content">
+          <h3>Quick Study Timer</h3>
+          <select id="quickSubject"><option>Physics</option><option>Chemistry</option><option>Botany</option><option>Zoology</option></select>
+          <div class="timer-time" id="quickClock">00:00:00</div>
+          <div class="timer-controls">
+            <button class="primary" id="quickStart">Start</button>
+            <button class="secondary" id="quickPause">Pause</button>
+            <button class="secondary" id="quickFinish">Finish</button>
+          </div>
+        </div>
+      </div>
+      <div class="glass panel">
+        <div class="content">
+          <h3>Focus Mode</h3>
+          <p class="muted" style="font-size:12px;line-height:1.7">Enter a distraction-free full-screen study space.</p>
+          <button class="primary" onclick="openFocus()">Enter Focus Mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY ROOM -->
+<section class="page" id="study">
+  <h2 class="section-title">Study Room</h2>
+  <div class="glass panel timer">
+    <div class="content">
+      <h3>Subject Study Timer</h3>
+      <select id="studySubject"><option>Physics</option><option>Chemistry</option><option>Botany</option><option>Zoology</option></select>
+      <div class="timer-time" id="studyClock">00:00:00</div>
+      <div class="timer-controls">
+        <button class="primary" id="studyStart">Start</button>
+        <button class="secondary" id="studyPause">Pause</button>
+        <button class="secondary" id="studyFinish">Finish & Save</button>
+        <button class="secondary" onclick="openFocus()">Focus Mode</button>
+      </div>
+      <p class="muted" id="timerStatus">Ready to study.</p>
+    </div>
+  </div>
+  <div class="glass panel">
+    <div class="content">
+      <h3>Study Guidelines</h3>
+      <p class="muted" style="font-size:12px;line-height:1.8">Only focused self-study time is counted here. Live coaching lectures and college classes should be tracked separately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+  <h2 class="section-title">Daily Tasks</h2>
+  <div class="glass panel">
+    <div class="content">
+      <h3>Add a task</h3>
+      <div class="form-row">
+        <input id="taskInput" placeholder="Example: Complete Newton's Laws DPP">
+        <button class="primary" id="addTask">Add Task</button>
+      </div>
+      <div id="allTasks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section class="page" id="mistakes">
+  <h2 class="section-title">Mistake Notebook</h2>
+  <div class="glass panel">
+    <div class="content">
+      <h3>Record a mistake</h3>
+      <div class="form-row">
+        <select id="mistakeSubject"><option>Physics</option><option>Chemistry</option><option>Botany</option><option>Zoology</option></select>
+      </div>
+      <input id="mistakeTopic" placeholder="Chapter / Topic">
+      <textarea id="mistakeText" rows="3" placeholder="What went wrong? What should you remember?"></textarea>
+      <br><br>
+      <button class="primary" id="addMistake">Save Mistake</button>
+      <div id="mistakeList" style="margin-top:20px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="page" id="analytics">
+  <h2 class="section-title">Study Analytics</h2>
+  <div class="grid stats">
+    <div class="glass stat"><div class="content"><small>TOTAL STUDY TIME</small><h2 id="totalTime">0h</h2></div></div>
+    <div class="glass stat"><div class="content"><small>TOTAL SESSIONS</small><h2 id="totalSessions">0</h2></div></div>
+    <div class="glass stat"><div class="content"><small>TASKS COMPLETED</small><h2 id="totalTasks">0</h2></div></div>
+    <div class="glass stat"><div class="content"><small>MISTAKES RECORDED</small><h2 id="totalMistakes">0</h2></div></div>
+  </div>
+  <div class="glass panel"><div class="content"><h3>Subject-wise study time</h3><div id="analyticsBars"></div></div></div>
+  <div class="glass panel"><div class="content"><h3>Mock Test Performance</h3><div id="mockAnalytics"></div></div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <h2 class="section-title">Settings</h2>
+  <div class="glass panel">
+    <div class="content">
+      <h3>Focus & Notifications</h3>
+      <div class="setting-row">
+        <div><b>Focus Mode</b><div class="muted">Enable full-screen focus experience</div></div>
+        <input class="toggle" type="checkbox" id="focusToggle">
+      </div>
+      <div class="setting-row">
+        <div><b>Browser Notifications</b><div class="muted">Allow reminders from this website</div></div>
+        <button class="secondary" id="notifyBtn">Request Permission</button>
+      </div>
+      <div class="note">Windows Do Not Disturb is not controlled by this browser-only app.</div>
+    </div>
+  </div>
+
+  <div class="glass panel">
+    <div class="content">
+      <h3>Data Management</h3>
+      <p class="muted" style="font-size:12px">Your study data is saved in this browser on this device.</p>
+      <button class="primary" id="exportBtn">Export Backup (JSON)</button>
+      <button class="secondary" id="importBackupBtn">Restore Backup</button>
+      <input type="file" id="backupFile" accept=".json,application/json" class="hidden">
+      <button class="danger" id="resetBtn">Reset All App Data</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEET CBT MOCK TEST -->
+<section class="page" id="cbt">
+  <h2 class="section-title">NEET Mock Test</h2>
+
+  <div id="mockHome">
+    <div class="glass panel">
+      <div class="content">
+        <div class="chapter-top">
+          <div>
+            <h3 style="margin-bottom:6px">NEET UG CBT Examination</h3>
+            <div class="muted" style="font-size:11px;line-height:1.7">Practice with an exam-style interface, timer, question palette and automatic result calculation.</div>
+          </div>
+          <div class="status">CBT MODE</div>
+        </div>
+
+        <div class="mock-stats">
+          <div class="mock-stat"><small>QUESTION BANK</small><strong id="bankCount">0</strong></div>
+          <div class="mock-stat"><small>MOCK TESTS TAKEN</small><strong id="mockCount">0</strong></div>
+          <div class="mock-stat"><small>BEST SCORE</small><strong id="bestScore">0</strong></div>
+        </div>
+
+        <div class="note">
+          <b class="blue">NEET marking scheme</b><br>
+          Correct: +4 marks · Incorrect: -1 mark · Unattempted: 0 marks<br>
+          Full-length test: 180 questions · 180 minutes · Maximum 720 marks.
+        </div>
+
+        <div class="form-row">
+          <button class="primary" id="startMockBtn">Start Mock Test</button>
+          <button class="secondary" id="continueMockBtn" style="display:none">Continue Test</button>
+        </div>
+        <p class="muted" style="font-size:11px">A full-length test needs 45 questions from each subject. If your question bank has fewer questions, the test will use the available questions.</p>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <div class="content">
+        <h3>Question Bank</h3>
+        <p class="muted" style="font-size:11px;line-height:1.7">Add your own questions or import a JSON question file. Questions are saved in this browser.</p>
+
+        <div class="question-form">
+          <select id="newQSubject">
+            <option>Physics</option><option>Chemistry</option><option>Botany</option><option>Zoology</option>
+          </select>
+          <textarea id="newQText" rows="3" placeholder="Write your question here..."></textarea>
+          <input id="newQOption0" placeholder="Option A">
+          <input id="newQOption1" placeholder="Option B">
+          <input id="newQOption2" placeholder="Option C">
+          <input id="newQOption3" placeholder="Option D">
+          <div class="form-row">
+            <select id="newQAnswer">
+              <option value="0">Correct answer: A</option>
+              <option value="1">Correct answer: B</option>
+              <option value="2">Correct answer: C</option>
+              <option value="3">Correct answer: D</option>
+            </select>
+          </div>
+          <textarea id="newQExplanation" rows="2" placeholder="Explanation (optional)"></textarea>
+          <button class="primary" id="addQuestionBtn">Add Question</button>
+        </div>
+
+        <div class="form-row">
+          <button class="secondary" id="importQuestionsBtn">Import Questions (JSON)</button>
+          <button class="secondary" id="downloadTemplateBtn">Download JSON Template</button>
+          <input type="file" id="questionFile" accept=".json,application/json" class="hidden">
+        </div>
+
+        <div id="questionBankList"></div>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <div class="content">
+        <h3>Previous Mock Test Results</h3>
+        <div id="mockHistory"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE TEST -->
+  <div id="mockExam" class="hidden">
+    <div class="glass panel">
+      <div class="content">
+        <div class="mock-top">
+          <div>
+            <div class="status">● EXAM IN PROGRESS</div>
+            <p class="muted" id="examSubjectLabel" style="font-size:11px;margin-top:10px">Physics</p>
+          </div>
+          <div class="mock-clock" id="examClock">180:00</div>
+          <button class="danger" id="submitMockBtn">Submit Test</button>
+        </div>
+        <div class="bar"><span id="examProgressBar" style="width:0%"></span></div>
+        <div class="muted" id="examProgressText" style="font-size:11px;margin-top:8px">Question 1 of 180</div>
+      </div>
+    </div>
+
+    <div class="mock-grid">
+      <div class="glass mock-question">
+        <div class="content">
+          <div class="mock-top">
+            <b id="questionNumber">Question 1</b>
+            <span class="status" id="questionSubject">Physics</span>
+          </div>
+          <h3 id="questionText">Question text</h3>
+          <div id="questionOptions"></div>
+          <div class="mock-actions">
+            <button class="secondary" id="previousQuestionBtn">Previous</button>
+            <button class="secondary" id="markReviewBtn">Mark for Review</button>
+            <button class="primary" id="saveNextBtn">Save & Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <div class="content">
+          <h3>Question Palette</h3>
+          <div class="muted" style="font-size:10px;line-height:1.8">
+            <span style="color:#35d69b">●</span> Answered
+            &nbsp; <span style="color:#c6a0ff">●</span> Review
+            <br><span style="color:#91a9c6">●</span> Not Answered
+          </div>
+          <div class="palette" id="questionPalette"></div>
+          <div class="note" style="font-size:10px">
+            <div id="answeredCount">Answered: 0</div>
+            <div id="unansweredCount">Not answered: 0</div>
+            <div id="reviewCount">Marked for review: 0</div>
+          </div>
+          <button class="primary" id="submitMockBtn2" style="width:100%">Submit Test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="mockResult" class="hidden">
+    <div class="glass panel">
+      <div class="content" style="text-align:center">
+        <div class="status">EXAM COMPLETED</div>
+        <h2 style="font-size:20px">Your Mock Test Result</h2>
+        <div class="result-score" id="resultScore">0/720</div>
+        <p class="muted" id="resultPercent">0% score</p>
+        <div class="result-grid">
+          <div class="mock-stat"><small>CORRECT</small><strong id="resultCorrect">0</strong></div>
+          <div class="mock-stat"><small>INCORRECT</small><strong id="resultIncorrect">0</strong></div>
+          <div class="mock-stat"><small>UNATTEMPTED</small><strong id="resultUnattempted">0</strong></div>
+          <div class="mock-stat"><small>ACCURACY</small><strong id="resultAccuracy">0%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <div class="content">
+        <h3>Subject-wise Performance</h3>
+        <div id="resultSubjects"></div>
+        <div class="form-row">
+          <button class="primary" id="backToMockBtn">Back to Mock Test</button>
+          <button class="secondary" id="reviewAnswersBtn">Review Answers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW -->
+  <div id="mockReview" class="hidden">
+    <div class="glass panel">
+      <div class="content">
+        <h3>Answer Review</h3>
+        <div id="reviewAnswersList"></div>
+        <button class="primary" id="backFromReviewBtn">Back to Mock Test</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">NXTY STUDY SYSTEM · DEVELOPED BY DIP</div>
+</main>
+</div>
+
+<div class="focus-overlay" id="focusOverlay">
+  <div class="focus-box">
+    <div class="status">● FOCUS SESSION</div>
+    <h1>STAY FOCUSED</h1>
+    <p class="muted">One task at a time. Keep moving forward.</p>
+    <div class="focus-clock" id="focusClock">00:00:00</div>
+    <button class="primary" onclick="closeFocus()">Exit Focus Mode</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* DATA AND STORAGE */
+const KEY="nxty_neet_tracker_v2";
+const emptyData=()=>({
+  tasks:[],
+  mistakes:[],
+  sessions:[],
+  syllabus:{},
+  syllabusTopics:{},
+  syllabusArchive:{},
+  syllabusV3Migrated:false,
+  questions:[],
+  mockResults:[],
+  activeExam:null
+});
+
+let data;
+try{
+  data=JSON.parse(localStorage.getItem(KEY))||emptyData();
+}catch{
+  data=emptyData();
+}
+
+if(!data||typeof data!=="object")data=emptyData();
+
+data.tasks=Array.isArray(data.tasks)?data.tasks:[];
+data.mistakes=Array.isArray(data.mistakes)?data.mistakes:[];
+data.sessions=Array.isArray(data.sessions)?data.sessions:[];
+data.questions=Array.isArray(data.questions)?data.questions:[];
+data.mockResults=Array.isArray(data.mockResults)?data.mockResults:[];
+
+/* Keep old syllabus data untouched in storage for safety. */
+data.syllabus=data.syllabus&&typeof data.syllabus==="object"?data.syllabus:{};
+data.syllabusTopics=data.syllabusTopics&&typeof data.syllabusTopics==="object"?data.syllabusTopics:{};
+data.syllabusArchive=data.syllabusArchive&&typeof data.syllabusArchive==="object"?data.syllabusArchive:{};
+
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+function save(){
+  persist();
+  render();
+}
+
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function secondsToday(){
+  return data.sessions.filter(s=>s.date===todayKey())
+    .reduce((n,s)=>n+(Number(s.seconds)||0),0);
+}
+
+function fmt(seconds){
+  seconds=Math.max(0,Math.floor(seconds));
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor(seconds%3600/60);
+  const s=seconds%60;
+  return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+function shortTime(seconds){
+  return Math.floor(seconds/3600)+"h "+Math.floor(seconds%3600/60)+"m";
+}
+
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.style.display="none",2500);
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+/* NAVIGATION */
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id)?.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+
+  const btn=document.querySelector('.nav button[data-page="'+id+'"]');
+  document.getElementById("pageTitle").textContent=
+    btn?btn.textContent.replace(/^[^\w]+/,"").trim():id;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id==="cbt")renderMockHome();
+}
+
+document.querySelectorAll(".nav button").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+/* STUDY TIMER */
+let running=false;
+let elapsed=0;
+let startAt=0;
+let interval=null;
+
+function currentElapsed(){
+  return elapsed+(running?Math.floor((Date.now()-startAt)/1000):0);
+}
+
+function updateClock(){
+  const t=fmt(currentElapsed());
+  ["studyClock","quickClock","focusClock"].forEach(id=>{
+    document.getElementById(id).textContent=t;
+  });
+}
+
+function startTimer(){
+  if(running)return;
+  running=true;
+  startAt=Date.now();
+  document.getElementById("timerStatus").textContent="Study session running.";
+  interval=setInterval(updateClock,500);
+  updateClock();
+}
+
+function pauseTimer(){
+  if(!running)return;
+  elapsed=currentElapsed();
+  running=false;
+  clearInterval(interval);
+  document.getElementById("timerStatus").textContent="Session paused.";
+  updateClock();
+}
+
+function finishTimer(){
+  pauseTimer();
+  const seconds=elapsed;
+
+  if(seconds<1){
+    toast("No study time to save.");
+    return;
+  }
+
+  const subject=document.getElementById("studySubject").value;
+  data.sessions.push({date:todayKey(),subject,seconds});
+
+  elapsed=0;
+  updateClock();
+  save();
+
+  document.getElementById("timerStatus").textContent="Session saved successfully.";
+  toast("Study session saved.");
+}
+
+document.getElementById("studyStart").onclick=startTimer;
+document.getElementById("studyPause").onclick=pauseTimer;
+document.getElementById("studyFinish").onclick=finishTimer;
+
+document.getElementById("quickStart").onclick=()=>{
+  document.getElementById("studySubject").value=document.getElementById("quickSubject").value;
+  startTimer();
+};
+document.getElementById("quickPause").onclick=pauseTimer;
+document.getElementById("quickFinish").onclick=finishTimer;
+
+/* TASKS */
+function addTask(){
+  const input=document.getElementById("taskInput");
+  const title=input.value.trim();
+
+  if(!title){
+    toast("Enter a task first.");
+    return;
+  }
+
+  data.tasks.push({
+    id:Date.now(),
+    title,
+    date:todayKey(),
+    done:false
+  });
+
+  input.value="";
+  save();
+  toast("Task added.");
+}
+
+document.getElementById("addTask").onclick=addTask;
+document.getElementById("taskInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")addTask();
+});
+
+function toggleTask(id){
+  const t=data.tasks.find(x=>String(x.id)===String(id));
+  if(t)t.done=!t.done;
+  save();
+}
+
+function deleteTask(id){
+  data.tasks=data.tasks.filter(x=>String(x.id)!==String(id));
+  save();
+}
+
+function taskHTML(t){
+  return `<div class="task-row ${t.done?"done":""}">
+    <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${escapeHTML(t.id)}')">
+    <span style="flex:1">${escapeHTML(t.title)}</span>
+    <button class="secondary" onclick="deleteTask('${escapeHTML(t.id)}')">×</button>
+  </div>`;
+}
+
+/* MISTAKE NOTEBOOK */
+function addMistake(){
+  const subject=document.getElementById("mistakeSubject").value;
+  const topic=document.getElementById("mistakeTopic").value.trim();
+  const note=document.getElementById("mistakeText").value.trim();
+
+  if(!topic||!note){
+    toast("Enter both topic and mistake details.");
+    return;
+  }
+
+  data.mistakes.unshift({
+    id:Date.now(),
+    subject,
+    topic,
+    note,
+    date:todayKey()
+  });
+
+  document.getElementById("mistakeTopic").value="";
+  document.getElementById("mistakeText").value="";
+  save();
+  toast("Mistake saved.");
+}
+
+document.getElementById("addMistake").onclick=addMistake;
+
+function deleteMistake(id){
+  data.mistakes=data.mistakes.filter(x=>String(x.id)!==String(id));
+  save();
+}
+
+function renderMistakes(){
+  const el=document.getElementById("mistakeList");
+
+  el.innerHTML=data.mistakes.length
+    ?data.mistakes.map(m=>`
+      <div class="note">
+        <b class="blue">${escapeHTML(m.subject)}</b> · ${escapeHTML(m.topic)}
+        <div class="muted">${escapeHTML(m.date)}</div>
+        <p>${escapeHTML(m.note)}</p>
+        <button class="secondary" onclick="deleteMistake('${escapeHTML(m.id)}')">Delete</button>
+      </div>`).join("")
+    :'<div class="empty">No mistakes recorded yet.</div>';
+}
+
+/* ANALYTICS */
+function renderBars(targetId,sessions){
+  const subjects=["Physics","Chemistry","Botany","Zoology"];
+
+  const totals=subjects.map(name=>
+    sessions.filter(s=>s.subject===name)
+      .reduce((n,s)=>n+(Number(s.seconds)||0),0)
+  );
+
+  const max=Math.max(1,...totals);
+
+  document.getElementById(targetId).innerHTML=subjects.map((s,i)=>`
+    <div class="subject">
+      <div class="subject-head">
+        <span>${s}</span><span>${shortTime(totals[i])}</span>
+      </div>
+      <div class="bar"><span style="width:${totals[i]/max*100}%"></span></div>
+    </div>
+  `).join("");
+}
+
+/* MAIN RENDER */
+function render(){
+  const todaySessions=data.sessions.filter(s=>s.date===todayKey());
+  const todayTasks=data.tasks.filter(t=>t.date===todayKey());
+  const completed=todayTasks.filter(t=>t.done).length;
+  const seconds=secondsToday();
+  const percent=Math.min(100,Math.round(seconds/18000*100));
+
+  document.getElementById("goalStat").textContent=shortTime(seconds);
+  document.getElementById("taskStat").textContent=completed+"/"+todayTasks.length;
+  document.getElementById("sessionStat").textContent=todaySessions.length;
+  document.getElementById("percentStat").textContent=percent+"%";
+
+  document.getElementById("dashboardTasks").innerHTML=todayTasks.length
+    ?todayTasks.slice(0,5).map(taskHTML).join("")
+    :'<div class="empty">No tasks added for today.</div>';
+
+  document.getElementById("allTasks").innerHTML=data.tasks.length
+    ?data.tasks.slice().reverse().map(taskHTML).join("")
+    :'<div class="empty">Your task list is empty.</div>';
+
+  renderBars("subjectBars",todaySessions);
+  renderBars("analyticsBars",data.sessions);
+
+  document.getElementById("totalTime").textContent=
+    shortTime(data.sessions.reduce((n,s)=>n+(Number(s.seconds)||0),0));
+
+  document.getElementById("totalSessions").textContent=data.sessions.length;
+  document.getElementById("totalTasks").textContent=data.tasks.filter(t=>t.done).length;
+  document.getElementById("totalMistakes").textContent=data.mistakes.length;
+
+  renderMistakes();
+  renderMockAnalytics();
+}
+
+/* FOCUS MODE */
+function openFocus(){
+  document.getElementById("focusOverlay").classList.add("show");
+  document.getElementById("focusToggle").checked=true;
+}
+
+function closeFocus(){
+  document.getElementById("focusOverlay").classList.remove("show");
+  document.getElementById("focusToggle").checked=false;
+}
+
+document.getElementById("focusToggle").addEventListener("change",e=>{
+  e.target.checked?openFocus():closeFocus();
+});
+
+/* NOTIFICATIONS */
+document.getElementById("notifyBtn").onclick=async()=>{
+  if(!("Notification" in window)){
+    toast("Notifications are not supported in this browser.");
+    return;
+  }
+  const result=await Notification.requestPermission();
+  toast("Notification permission: "+result);
+};
+
+/* BACKUP EXPORT */
+document.getElementById("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="NXTY-Study-Backup-"+todayKey()+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("Backup exported.");
+};
+
+/* BACKUP RESTORE */
+document.getElementById("importBackupBtn").onclick=()=>{
+  document.getElementById("backupFile").click();
+};
+
+document.getElementById("backupFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  try{
+    const imported=JSON.parse(await file.text());
+
+    if(!imported||typeof imported!=="object"||
+       !Array.isArray(imported.tasks)||
+       !Array.isArray(imported.sessions)){
+      throw new Error("Invalid backup");
+    }
+
+    if(!confirm("Restore this backup? Current app data will be replaced.")){
+      e.target.value="";
+      return;
+    }
+
+    data={
+      ...emptyData(),
+      ...imported,
+      tasks:Array.isArray(imported.tasks)?imported.tasks:[],
+      mistakes:Array.isArray(imported.mistakes)?imported.mistakes:[],
+      sessions:Array.isArray(imported.sessions)?imported.sessions:[],
+      questions:Array.isArray(imported.questions)?imported.questions:[],
+      mockResults:Array.isArray(imported.mockResults)?imported.mockResults:[]
+    };
+
+    persist();
+    render();
+    renderMockHome();
+    toast("Backup restored successfully.");
+  }catch{
+    toast("Invalid backup file.");
+  }
+
+  e.target.value="";
+});
+
+/* RESET */
+document.getElementById("resetBtn").onclick=()=>{
+  if(!confirm("This will permanently clear all study data saved by this app in this browser. Continue?"))return;
+
+  pauseTimer();
+  data=emptyData();
+  elapsed=0;
+  persist();
+  updateClock();
+  render();
+  renderMockHome();
+  toast("App data reset.");
+};
+
+/* =========================================
+   NEET MOCK TEST SYSTEM
+========================================= */
+
+const SUBJECTS=["Physics","Chemistry","Botany","Zoology"];
+const EXAM_DURATION=180*60;
+let examInterval=null;
+let currentResult=null;
+let reviewMode=false;
+
+function makeId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+/* Question validation */
+function validateQuestion(q){
+  if(!q||typeof q!=="object")return false;
+
+  const subject=SUBJECTS.includes(q.subject);
+  const question=typeof q.question==="string"&&q.question.trim().length>0;
+  const options=Array.isArray(q.options)&&q.options.length===4&&
+    q.options.every(x=>typeof x==="string"&&x.trim().length>0);
+  const answer=Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<=3;
+
+  return subject&&question&&options&&answer;
+}
+
+function normaliseQuestion(q){
+  return {
+    id:q.id||makeId(),
+    subject:q.subject,
+    question:q.question.trim(),
+    options:q.options.map(x=>String(x).trim()),
+    answer:Number(q.answer),
+    explanation:typeof q.explanation==="string"?q.explanation:""
+  };
+}
+
+/* Add question manually */
+document.getElementById("addQuestionBtn").onclick=()=>{
+  const q={
+    subject:document.getElementById("newQSubject").value,
+    question:document.getElementById("newQText").value,
+    options:[
+      document.getElementById("newQOption0").value,
+      document.getElementById("newQOption1").value,
+      document.getElementById("newQOption2").value,
+      document.getElementById("newQOption3").value
+    ],
+    answer:Number(document.getElementById("newQAnswer").value),
+    explanation:document.getElementById("newQExplanation").value
+  };
+
+  if(!validateQuestion(q)){
+    toast("Please fill the question and all four options.");
+    return;
+  }
+
+  data.questions.push(normaliseQuestion(q));
+  persist();
+
+  ["newQText","newQOption0","newQOption1","newQOption2","newQOption3","newQExplanation"]
+    .forEach(id=>document.getElementById(id).value="");
+
+  renderMockHome();
+  toast("Question added to question bank.");
+};
+
+/* Import question JSON */
+document.getElementById("importQuestionsBtn").onclick=()=>{
+  document.getElementById("questionFile").click();
+};
+
+document.getElementById("questionFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  try{
+    const parsed=JSON.parse(await file.text());
+    const list=Array.isArray(parsed)?parsed:parsed.questions;
+
+    if(!Array.isArray(list))throw new Error("Invalid format");
+
+    const valid=list.filter(validateQuestion).map(normaliseQuestion);
+
+    if(!valid.length){
+      toast("No valid questions found in this file.");
+      return;
+    }
+
+    data.questions.push(...valid);
+    persist();
+    renderMockHome();
+    toast(valid.length+" questions imported.");
+  }catch{
+    toast("Could not import. Check the JSON format.");
+  }
+
+  e.target.value="";
+});
+
+/* JSON template */
+document.getElementById("downloadTemplateBtn").onclick=()=>{
+  const sample={
+    questions:[
+      {
+        subject:"Physics",
+        question:"Write your question here",
+        options:["Option A","Option B","Option C","Option D"],
+        answer:0,
+        explanation:"Optional explanation"
+      },
+      {
+        subject:"Chemistry",
+        question:"Example question",
+        options:["Option A","Option B","Option C","Option D"],
+        answer:2,
+        explanation:"Example explanation"
+      }
+    ]
+  };
+
+  const blob=new Blob([JSON.stringify(sample,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="NXTY-Question-Template.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+/* Delete a question */
+function deleteQuestion(id){
+  if(data.activeExam?.questions?.some(q=>q.id===id)){
+    toast("This question is part of your active test.");
+    return;
+  }
+
+  if(!confirm("Delete this question from your question bank?"))return;
+
+  data.questions=data.questions.filter(q=>q.id!==id);
+  persist();
+  renderMockHome();
+}
+
+/* Render question bank */
+function renderQuestionBank(){
+  const el=document.getElementById("questionBankList");
+
+  if(!data.questions.length){
+    el.innerHTML='<div class="empty">No questions added yet. Add questions above or import a JSON file.</div>';
+    return;
+  }
+
+  const counts=SUBJECTS.map(s=>({
+    subject:s,
+    count:data.questions.filter(q=>q.subject===s).length
+  }));
+
+  el.innerHTML=`
+    <div class="note">
+      ${counts.map(x=>`<b>${x.subject}:</b> ${x.count}`).join(" &nbsp; | &nbsp; ")}
+    </div>
+    <div class="question-bank-item">
+      <b>Total questions: ${data.questions.length}</b>
+      <button class="danger" onclick="clearQuestionBank()">Clear Bank</button>
+    </div>
+    ${data.questions.slice().reverse().slice(0,30).map((q)=>`
+      <div class="question-bank-item">
+        <div style="flex:1;min-width:0">
+          <b class="blue">${escapeHTML(q.subject)}</b>
+          <div style="margin-top:5px">${escapeHTML(q.question.slice(0,95))}${q.question.length>95?"...":""}</div>
+        </div>
+        <button class="secondary" onclick="deleteQuestion('${escapeHTML(q.id)}')">Delete</button>
+      </div>
+    `).join("")}
+    ${data.questions.length>30?'<div class="empty">Showing the latest 30 questions.</div>':""}
+  `;
+}
+
+function clearQuestionBank(){
+  if(!confirm("Delete every question from your question bank?"))return;
+  if(data.activeExam){
+    toast("Finish or submit the active test first.");
+    return;
+  }
+  data.questions=[];
+  persist();
+  renderMockHome();
+  toast("Question bank cleared.");
+}
+
+/* Build exam question set */
+function buildExamQuestions(){
+  const selected=[];
+
+  SUBJECTS.forEach(subject=>{
+    const group=data.questions.filter(q=>q.subject===subject);
+    const shuffled=group.slice().sort(()=>Math.random()-.5);
+    selected.push(...shuffled.slice(0,45));
+  });
+
+  return selected.slice(0,180);
+}
+
+/* Start test */
+function startMockTest(){
+  if(data.activeExam){
+    toast("Continue or submit your active test first.");
+    return;
+  }
+
+  if(!data.questions.length){
+    toast("Add or import questions before starting a test.");
+    return;
+  }
+
+  const questions=buildExamQuestions();
+
+  if(!questions.length){
+    toast("No valid questions available.");
+    return;
+  }
+
+  const full=questions.length===180;
+
+  if(!confirm(
+    "Start your NEET Mock Test?\n\n"+
+    "Questions: "+questions.length+
+    "\nDuration: 180 minutes"+
+    "\nMaximum marks: "+(questions.length*4)+
+    (full?"\nFull-length test.":"\nPractice test using available questions.")+
+    "\n\nThe timer starts after confirmation."
+  ))return;
+
+  data.activeExam={
+    questions:questions.map(q=>({...q})),
+    answers:{},
+    review:[],
+    current:0,
+    endsAt:Date.now()+EXAM_DURATION*1000,
+    startedAt:Date.now()
+  };
+
+  persist();
+  openExam();
+}
+
+document.getElementById("startMockBtn").onclick=startMockTest;
+
+document.getElementById("continueMockBtn").onclick=()=>{
+  if(data.activeExam)openExam();
+};
+
+/* Mock test page visibility */
+function hideMockViews(){
+  ["mockHome","mockExam","mockResult","mockReview"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function renderMockHome(){
+  if(!document.getElementById("mockHome"))return;
+
+  hideMockViews();
+  document.getElementById("mockHome").classList.remove("hidden");
+
+  document.getElementById("bankCount").textContent=data.questions.length;
+  document.getElementById("mockCount").textContent=data.mockResults.length;
+
+  const best=data.mockResults.length
+    ?Math.max(...data.mockResults.map(x=>Number(x.score)||0))
+    :0;
+
+  document.getElementById("bestScore").textContent=best;
+
+  document.getElementById("continueMockBtn").style.display=data.activeExam?"inline-block":"none";
+  document.getElementById("startMockBtn").disabled=!!data.activeExam;
+
+  renderQuestionBank();
+  renderMockHistory();
+}
+
+/* Open/resume test */
+function openExam(){
+  if(!data.activeExam)return;
+
+  hideMockViews();
+  document.getElementById("mockExam").classList.remove("hidden");
+
+  if(examInterval)clearInterval(examInterval);
+
+  renderExamQuestion();
+  updateExamClock();
+
+  examInterval=setInterval(()=>{
+    updateExamClock();
+    if(Date.now()>=data.activeExam.endsAt){
+      submitMockTest(true);
+    }
+  },500);
+}
+
+/* Countdown */
+function updateExamClock(){
+  if(!data.activeExam)return;
+
+  const remaining=Math.max(0,Math.ceil((data.activeExam.endsAt-Date.now())/1000));
+  const m=Math.floor(remaining/60);
+  const s=remaining%60;
+
+  document.getElementById("examClock").textContent=
+    String(m).padStart(3,"0")+":"+String(s).padStart(2,"0");
+
+  if(remaining<=300){
+    document.getElementById("examClock").style.color="#ff9d9d";
+  }else{
+    document.getElementById("examClock").style.color="#80ddff";
+  }
+}
+
+/* Current question rendering */
+function renderExamQuestion(){
+  const exam=data.activeExam;
+  if(!exam)return;
+
+  const index=exam.current;
+  const q=exam.questions[index];
+
+  if(!q)return;
+
+  const total=exam.questions.length;
+  const selected=exam.answers[q.id];
+
+  document.getElementById("questionNumber").textContent=
+    "Question "+(index+1);
+
+  document.getElementById("questionSubject").textContent=q.subject;
+  document.getElementById("examSubjectLabel").textContent=
+    q.subject+" · Question "+(index+1)+" of "+total;
+
+  document.getElementById("questionText").textContent=q.question;
+
+  document.getElementById("questionOptions").innerHTML=q.options.map((option,i)=>`
+    <label class="option ${selected===i?"selected":""}">
+      <input type="radio" name="mockOption" value="${i}" ${selected===i?"checked":""}>
+      <span><b>${"ABCD"[i]}.</b> ${escapeHTML(option)}</span>
+    </label>
+  `).join("");
+
+  document.querySelectorAll('input[name="mockOption"]').forEach(input=>{
+    input.addEventListener("change",e=>{
+      exam.answers[q.id]=Number(e.target.value);
+      persist();
+      renderExamQuestion();
+    });
+  });
+
+  document.getElementById("previousQuestionBtn").disabled=index===0;
+  document.getElementById("saveNextBtn").textContent=
+    index===total-1?"Save":"Save & Next";
+
+  document.getElementById("markReviewBtn").textContent=
+    exam.review.includes(q.id)?"Remove Review":"Mark for Review";
+
+  const answered=Object.keys(exam.answers).length;
+  const review=exam.review.length;
+  const unanswered=total-answered;
+
+  document.getElementById("answeredCount").textContent="Answered: "+answered;
+  document.getElementById("unansweredCount").textContent="Not answered: "+unanswered;
+  document.getElementById("reviewCount").textContent="Marked for review: "+review;
+
+  document.getElementById("examProgressText").textContent=
+    "Question "+(index+1)+" of "+total;
+
+  document.getElementById("examProgressBar").style.width=
+    ((index+1)/total*100)+"%";
+
+  renderPalette();
+}
+
+/* Question palette */
+function renderPalette(){
+  const exam=data.activeExam;
+  if(!exam)return;
+
+  const el=document.getElementById("questionPalette");
+
+  el.innerHTML=exam.questions.map((q,i)=>{
+    const answered=exam.answers[q.id]!==undefined;
+    const review=exam.review.includes(q.id);
+
+    let cls="";
+    if(answered)cls="answered";
+    if(review)cls+=(cls?" review":"review");
+    if(i===exam.current)cls+=" current";
+
+    return `<button class="${cls}" onclick="goToQuestion(${i})">${i+1}</button>`;
+  }).join("");
+}
+
+function goToQuestion(index){
+  if(!data.activeExam)return;
+  if(index<0||index>=data.activeExam.questions.length)return;
+
+  data.activeExam.current=index;
+  persist();
+  renderExamQuestion();
+}
+
+/* Exam navigation */
+document.getElementById("previousQuestionBtn").onclick=()=>{
+  if(data.activeExam&&data.activeExam.current>0){
+    data.activeExam.current--;
+    persist();
+    renderExamQuestion();
+  }
+};
+
+document.getElementById("saveNextBtn").onclick=()=>{
+  if(!data.activeExam)return;
+
+  if(data.activeExam.current<data.activeExam.questions.length-1){
+    data.activeExam.current++;
+    persist();
+    renderExamQuestion();
+  }
+};
+
+document.getElementById("markReviewBtn").onclick=()=>{
+  const exam=data.activeExam;
+  if(!exam)return;
+
+  const q=exam.questions[exam.current];
+  const index=exam.review.indexOf(q.id);
+
+  if(index>=0)exam.review.splice(index,1);
+  else exam.review.push(q.id);
+
+  if(exam.current<exam.questions.length-1)exam.current++;
+
+  persist();
+  renderExamQuestion();
+};
+
+/* Submit test */
+document.getElementById("submitMockBtn").onclick=()=>submitMockTest(false);
+document.getElementById("submitMockBtn2").onclick=()=>submitMockTest(false);
+
+function submitMockTest(auto=false){
+  const exam=data.activeExam;
+  if(!exam)return;
+
+  if(!auto){
+    const unanswered=exam.questions.filter(q=>exam.answers[q.id]===undefined).length;
+
+    const message=
+      "Are you sure you want to submit the test?\n\n"+
+      "Answered: "+(exam.questions.length-unanswered)+
+      "\nUnanswered: "+unanswered;
+
+    if(!confirm(message))return;
+  }
+
+  if(examInterval){
+    clearInterval(examInterval);
+    examInterval=null;
+  }
+
+  const result=calculateResult(exam);
+
+  data.mockResults.unshift(result);
+  data.activeExam=null;
+  currentResult=result;
+
+  persist();
+  showResult(result);
+
+  if(auto)toast("Time is over. Your test was submitted automatically.");
+  else toast("Mock test submitted.");
+}
+
+/* Score calculation */
+function calculateResult(exam){
+  let correct=0,incorrect=0,unattempted=0;
+  const subjects={};
+
+  SUBJECTS.forEach(s=>{
+    subjects[s]={correct:0,incorrect:0,unattempted:0,score:0,total:0};
+  });
+
+  exam.questions.forEach(q=>{
+    const chosen=exam.answers[q.id];
+    const s=subjects[q.subject];
+    s.total++;
+
+    if(chosen===undefined){
+      unattempted++;
+      s.unattempted++;
+    }else if(Number(chosen)===Number(q.answer)){
+      correct++;
+      s.correct++;
+      s.score+=4;
+    }else{
+      incorrect++;
+      s.incorrect++;
+      s.score-=1;
+    }
+  });
+
+  const score=correct*4-incorrect;
+  const totalMarks=exam.questions.length*4;
+  const attempted=correct+incorrect;
+  const accuracy=attempted?Math.round(correct/attempted*100):0;
+
+  return {
+    id:makeId(),
+    date:new Date().toISOString(),
+    total:exam.questions.length,
+    correct,
+    incorrect,
+    unattempted,
+    score,
+    totalMarks,
+    percentage:totalMarks?Math.round(score/totalMarks*100):0,
+    accuracy,
+    subjects,
+    questions:exam.questions,
+    answers:exam.answers
+  };
+}
+
+/* Show result */
+function showResult(result){
+  hideMockViews();
+  document.getElementById("mockResult").classList.remove("hidden");
+
+  document.getElementById("resultScore").textContent=
+    result.score+"/"+result.totalMarks;
+
+  document.getElementById("resultPercent").textContent=
+    result.percentage+"% of maximum marks";
+
+  document.getElementById("resultCorrect").textContent=result.correct;
+  document.getElementById("resultIncorrect").textContent=result.incorrect;
+  document.getElementById("resultUnattempted").textContent=result.unattempted;
+  document.getElementById("resultAccuracy").textContent=result.accuracy+"%";
+
+  document.getElementById("resultSubjects").innerHTML=SUBJECTS.map(s=>{
+    const x=result.subjects[s];
+    return `
+      <div class="note">
+        <b class="blue">${s}</b>
+        <div class="subject-head" style="margin-top:10px">
+          <span>Score</span><b>${x.score}/${x.total*4}</b>
+        </div>
+        <div class="bar"><span style="width:${x.total?Math.max(0,x.score/(x.total*4)*100):0}%"></span></div>
+        <p class="muted" style="font-size:11px">
+          Correct: ${x.correct} · Incorrect: ${x.incorrect} · Unattempted: ${x.unattempted}
+        </p>
+      </div>
+    `;
+  }).join("");
+}
+
+/* Review answers after submission */
+document.getElementById("reviewAnswersBtn").onclick=()=>{
+  if(!currentResult)return;
+
+  hideMockViews();
+  document.getElementById("mockReview").classList.remove("hidden");
+
+  document.getElementById("reviewAnswersList").innerHTML=
+    currentResult.questions.map((q,i)=>{
+      const chosen=currentResult.answers[q.id];
+      const correct=Number(q.answer);
+      const isCorrect=chosen!==undefined&&Number(chosen)===correct;
+
+      return `
+        <div class="note">
+          <b class="blue">Q${i+1} · ${escapeHTML(q.subject)}</b>
+          <p>${escapeHTML(q.question)}</p>
+          <p>Your answer: ${
+            chosen===undefined?"Not attempted":
+            "("+ "ABCD"[chosen] +") "+escapeHTML(q.options[chosen])
+          }</p>
+          <p style="color:#77e6b0">Correct answer: (${ "ABCD"[correct] }) ${escapeHTML(q.options[correct])}</p>
+          <b style="color:${isCorrect?"#77e6b0":chosen===undefined?"#91a9c6":"#ffaaaa"}">
+            ${isCorrect?"Correct":chosen===undefined?"Unattempted":"Incorrect"}
+          </b>
+          ${q.explanation?`<p class="muted">${escapeHTML(q.explanation)}</p>`:""}
+        </div>
+      `;
+    }).join("");
+};
+
+document.getElementById("backFromReviewBtn").onclick=()=>{
+  if(currentResult)showResult(currentResult);
+};
+
+document.getElementById("backToMockBtn").onclick=()=>{
+  currentResult=null;
+  renderMockHome();
+};
+
+/* Mock history */
+function renderMockHistory(){
+  const el=document.getElementById("mockHistory");
+
+  if(!data.mockResults.length){
+    el.innerHTML='<div class="empty">No mock tests completed yet.</div>';
+    return;
+  }
+
+  el.innerHTML=data.mockResults.slice(0,10).map((r,i)=>`
+    <div class="question-bank-item">
+      <div>
+        <b class="blue">Mock Test ${data.mockResults.length-i}</b>
+        <div class="muted" style="font-size:10px;margin-top:5px">
+          ${new Date(r.date).toLocaleString()}
+        </div>
+        <div style="margin-top:5px">${r.score}/${r.totalMarks} marks · ${r.percentage}%</div>
+      </div>
+      <button class="secondary" onclick="openPastResult('${r.id}')">View</button>
+    </div>
+  `).join("");
+}
+
+function openPastResult(id){
+  const result=data.mockResults.find(r=>r.id===id);
+  if(!result)return;
+
+  currentResult=result;
+  showResult(result);
+}
+
+function renderMockAnalytics(){
+  const el=document.getElementById("mockAnalytics");
+  if(!el)return;
+
+  if(!data.mockResults.length){
+    el.innerHTML='<div class="empty">Complete a mock test to see your performance.</div>';
+    return;
+  }
+
+  const latest=data.mockResults[0];
+  const best=Math.max(...data.mockResults.map(r=>Number(r.score)||0));
+  const average=Math.round(
+    data.mockResults.reduce((n,r)=>n+(Number(r.score)||0),0)/data.mockResults.length
+  );
+
+  el.innerHTML=`
+    <div class="mock-stats">
+      <div class="mock-stat"><small>TESTS TAKEN</small><strong>${data.mockResults.length}</strong></div>
+      <div class="mock-stat"><small>BEST SCORE</small><strong>${best}</strong></div>
+      <div class="mock-stat"><small>AVERAGE SCORE</small><strong>${average}</strong></div>
+    </div>
+    <div class="note">
+      Latest test: <b class="blue">${latest.score}/${latest.totalMarks}</b>
+      · ${latest.percentage}% · Accuracy ${latest.accuracy}%
+    </div>
+  `;
+}
+
+/* STARTUP */
+document.getElementById("todayDate").textContent=
+  new Date().toLocaleDateString("en-IN",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+
+render();
+
+if(data.activeExam){
+  document.getElementById("continueMockBtn").style.display="inline-block";
+}
+renderMockHome();
+</script>
+</body>
+</html>
