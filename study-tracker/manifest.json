@@ -1,8 +1,9 @@
+
 {
-  "name": "NXTY NEET Study Tracker",
-  "short_name": "NXTY Tracker",
+  "name": "NXTY — NEET Study Tracker",
+  "short_name": "NXTY",
   "description": "NEET preparation and daily study tracker",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -10,13 +11,13 @@
   "theme_color": "#050b19",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
